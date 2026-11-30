@@ -331,6 +331,26 @@
                 </div>
             </div>
 
+            @if ($shipment->items->isNotEmpty())
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3 text-sm">
+                    <h2 class="text-base font-semibold text-slate-900">{{ __('Cargo Items') }}</h2>
+                    <div class="space-y-2.5">
+                        @foreach ($shipment->items as $item)
+                            <div class="rounded-lg border border-slate-100 bg-slate-50/70 p-3 text-xs">
+                                <div class="font-semibold text-slate-900">{{ $item->item_name }}</div>
+                                <div class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-slate-500">
+                                    @if (!empty($item->sku))
+                                        <span>{{ __('SKU') }}: <strong class="text-slate-700">{{ $item->sku }}</strong></span>
+                                    @endif
+                                    <span>{{ __('Quantity') }}: <strong class="text-slate-700">{{ $item->quantity }}</strong></span>
+                                    <span>{{ __('Weight (kg)') }}: <strong class="text-slate-700">{{ $item->weight_kg }}</strong></span>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
             <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-2.5 text-sm">
                 <div class="flex items-center justify-between">
                     <h2 class="text-base font-semibold text-slate-900">{{ __('External Weather Feed') }}</h2>

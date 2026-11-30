@@ -200,6 +200,10 @@ Route::middleware('auth')->group(function () {
     })->name('notifications.read-all');
 
     Route::get('/shipments', [ShipmentController::class, 'index'])->name('shipments.index');
+    Route::middleware('role:admin,operator')->group(function () {
+        Route::get('/shipments/create', [ShipmentController::class, 'create'])->name('shipments.create');
+        Route::post('/shipments', [ShipmentController::class, 'store'])->name('shipments.store');
+    });
     Route::get('/shipments/{shipment}', [ShipmentController::class, 'show'])->name('shipments.show');
     Route::post('/shipments/{shipment}/events', [ShipmentController::class, 'storeEvent'])
         ->middleware('role:admin,operator')

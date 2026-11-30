@@ -12,10 +12,18 @@
                 {{ __('Delay Thresholds — Group A: 12h • Group B: 18h • Group C: 24h') }}
             </p>
         </div>
-        <a href="{{ route('notifications.index') }}"
-           class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
-            {{ __('Notifications') }}
-        </a>
+        <div class="flex items-center gap-2.5">
+            @if (in_array(auth()->user()->role, ['admin', 'operator'], true))
+                <a href="{{ route('shipments.create') }}"
+                   class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-lg bg-slate-950 text-white hover:bg-slate-800">
+                    + {{ __('Add Shipment') }}
+                </a>
+            @endif
+            <a href="{{ route('notifications.index') }}"
+               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+                {{ __('Notifications') }}
+            </a>
+        </div>
     </div>
 
     @php

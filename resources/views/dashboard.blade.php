@@ -309,9 +309,17 @@
                     <h2 class="text-base font-semibold text-slate-900">{{ __('Recent Shipments') }}</h2>
                     <p class="text-xs text-slate-500">{{ __('Sea route monitoring, SLA status, and estimated arrival.') }}</p>
                 </div>
-                <a href="{{ route('shipments.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 underline whitespace-nowrap shrink-0">
-                    {{ __('View all') }} &rarr;
-                </a>
+                <div class="flex items-center gap-3 shrink-0">
+                    @if (in_array(auth()->user()->role, ['admin', 'operator'], true))
+                        <a href="{{ route('shipments.create') }}"
+                           class="inline-flex items-center px-3 py-1.5 rounded-lg bg-slate-950 text-white text-xs font-semibold hover:bg-slate-800 whitespace-nowrap">
+                            + {{ __('Add Shipment') }}
+                        </a>
+                    @endif
+                    <a href="{{ route('shipments.index') }}" class="text-xs font-semibold text-slate-700 hover:text-slate-950 underline whitespace-nowrap">
+                        {{ __('View all') }} &rarr;
+                    </a>
+                </div>
             </div>
 
             <div class="overflow-x-auto">
