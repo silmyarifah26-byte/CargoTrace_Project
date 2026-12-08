@@ -45,8 +45,10 @@
         $evLat = $ev->latitude ?? $ev->location?->latitude;
         $evLng = $ev->longitude ?? $ev->location?->longitude;
         if ($evLat !== null && $evLng !== null) {
+            $evTime = $ev->occurred_at ? $ev->occurred_at->format('d M Y H:i') : '-';
+            $evLoc = $ev->location_label ?? $ev->location?->name ?? __('Checkpoint');
             $routePoints[] = [
-                'label' => ($ev->location_label ?? $ev->location?->name ?? __('Checkpoint')) . ' — ' . str_replace('_', ' ', (string) $ev->status),
+                'label' => $evLoc . ' — ' . str_replace('_', ' ', (string) $ev->status) . ' (' . $evTime . ')',
                 'role' => 'EVENT',
                 'roleLabel' => __('CHECKPOINT'),
                 'lat' => (float) $evLat,
@@ -65,6 +67,12 @@
         ];
     }
 
+    $latestTrackingEvent = $shipment->trackingEvents->last();
+    $currentLocationLabel = $latestTrackingEvent?->location_label
+        ?? $latestTrackingEvent?->location?->name
+        ?? $origin?->name
+        ?? '-';
+
     $currentStatusUpper = strtoupper((string) ($shipment->current_status ?? 'CREATED'));
     $statusOptions = [
         'CREATED' => __('Created'),
@@ -80,6 +88,8 @@
         'DOCUMENTATION_ISSUE' => __('Documentation Issue'),
         'PORT_CONGESTION' => __('Port Congestion'),
         'VESSEL_DELAY' => __('Vessel Delay'),
+        'DAMAGED' => __('Damaged Cargo'),
+        'MISROUTED' => __('Misrouted Shipment'),
         'SLA_DELAY' => __('SLA Delay'),
     ];
 
@@ -320,6 +330,10 @@
                 <div class="flex justify-between py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">{{ __('Destination Port') }}</span>
                     <span class="font-medium text-slate-900 text-right">{{ $destination?->name ?? '-' }}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-slate-100">
+                    <span class="text-slate-500">{{ __('Current Location') }}</span>
+                    <span class="font-medium text-slate-900 text-right">{{ $currentLocationLabel }}</span>
                 </div>
                 <div class="flex justify-between py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">{{ __('SLA Group') }}</span>

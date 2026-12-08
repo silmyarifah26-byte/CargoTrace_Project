@@ -53,8 +53,11 @@
             $evLat = $ev->latitude ?? $ev->location?->latitude;
             $evLng = $ev->longitude ?? $ev->location?->longitude;
             if ($evLat !== null && $evLng !== null) {
+                $evTime = !empty($ev->occurred_at) ? \Carbon\Carbon::parse($ev->occurred_at)->format('d M Y H:i') : '-';
+                $evLoc = $ev->location_label ?? $ev->location_name ?? $ev->location?->name ?? __('Checkpoint');
+                $evStat = str_replace('_', ' ', (string) ($ev->status ?? $ev->event_type ?? __('Tracking')));
                 $mapCoords[] = [
-                    'label' => ($ev->location_label ?? $ev->location_name ?? $ev->location?->name ?? __('Checkpoint')) . ' — ' . str_replace('_', ' ', (string) ($ev->event_type ?? $ev->status ?? __('Tracking'))),
+                    'label' => $evLoc . ' — ' . $evStat . ' (' . $evTime . ')',
                     'role' => 'CHECKPOINT',
                     'roleLabel' => __('CHECKPOINT'),
                     'lat' => (float) $evLat,
@@ -87,6 +90,8 @@
         'DOCUMENTATION_ISSUE' => __('Documentation Issue'),
         'PORT_CONGESTION' => __('Port Congestion'),
         'VESSEL_DELAY' => __('Vessel Delay'),
+        'DAMAGED' => __('Damaged Cargo'),
+        'MISROUTED' => __('Misrouted Shipment'),
         'SLA_DELAY' => __('SLA Delay'),
     ];
 

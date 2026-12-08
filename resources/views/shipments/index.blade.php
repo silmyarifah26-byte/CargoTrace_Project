@@ -41,26 +41,57 @@
     @endphp
 
     <form method="GET" action="{{ route('shipments.index') }}"
-          class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
+          class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
         <input type="text"
                name="search"
                value="{{ request('search') }}"
                placeholder="{{ __('Search shipment number (e.g., CT-2026-A001)...') }}"
-               class="flex-1 rounded-lg border-slate-300 text-sm focus:border-slate-900 focus:ring-slate-900">
+               class="lg:col-span-2 rounded-lg border-slate-300 text-sm focus:border-slate-900 focus:ring-slate-900">
 
         <select name="status" class="rounded-lg border-slate-300 text-sm focus:border-slate-900 focus:ring-slate-900">
             <option value="">{{ __('All Statuses') }}</option>
             @foreach (['created', 'booked', 'picked_up', 'in_transit', 'out_for_delivery', 'delivered', 'delayed', 'exception'] as $st)
-                <option value="{{ $st }}" @selected(strtolower((string) request('status')) === $st)>
+                <option value="{{ strtoupper($st) }}" @selected(strtolower((string) request('status')) === $st)>
                     {{ $statusLabels[$st] ?? ucwords(str_replace('_', ' ', $st)) }}
                 </option>
             @endforeach
         </select>
 
-        <button type="submit"
-                class="px-5 py-2 rounded-lg bg-slate-950 text-white text-sm font-medium hover:bg-slate-800 cursor-pointer">
-            {{ __('Filter') }}
-        </button>
+        <select name="group_code" class="rounded-lg border-slate-300 text-sm focus:border-slate-900 focus:ring-slate-900">
+            <option value="">{{ __('All Groups') }}</option>
+            @foreach (['A' => 12, 'B' => 18, 'C' => 24] as $gCode => $gHours)
+                <option value="{{ $gCode }}" @selected(strtoupper((string) request('group_code')) === $gCode)>
+                    {{ __('Group :code (:hoursh)', ['code' => $gCode, 'hours' => $gHours]) }}
+                </option>
+            @endforeach
+        </select>
+
+        <select name="delay_status" class="rounded-lg border-slate-300 text-sm focus:border-slate-900 focus:ring-slate-900">
+            <option value="">{{ __('All SLA States') }}</option>
+            <option value="on_time" @selected(request('delay_status') === 'on_time')>{{ __('On Time') }}</option>
+            <option value="delayed" @selected(request('delay_status') === 'delayed')>{{ __('Delayed') }}</option>
+        </select>
+
+        <div class="flex items-center gap-2">
+            <select name="sort" class="flex-1 rounded-lg border-slate-300 text-sm focus:border-slate-900 focus:ring-slate-900">
+                <option value="latest" @selected(($sortKey ?? 'latest') === 'latest')>{{ __('Sort: Latest') }}</option>
+                <option value="shipment_number" @selected(($sortKey ?? '') === 'shipment_number')>{{ __('Sort: Shipment #') }}</option>
+                <option value="expected_arrival_at" @selected(($sortKey ?? '') === 'expected_arrival_at')>{{ __('Sort: Expected Arrival') }}</option>
+                <option value="delay_hours" @selected(($sortKey ?? '') === 'delay_hours')>{{ __('Sort: Delay Hours') }}</option>
+            </select>
+
+            <button type="submit"
+                    class="px-4 py-2 rounded-lg bg-slate-950 text-white text-sm font-medium hover:bg-slate-800 cursor-pointer shrink-0">
+                {{ __('Filter') }}
+            </button>
+
+            @if (request()->hasAny(['search', 'status', 'group_code', 'delay_status', 'carrier_id', 'sort']))
+                <a href="{{ route('shipments.index') }}"
+                   class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50 shrink-0">
+                    {{ __('Reset') }}
+                </a>
+            @endif
+        </div>
     </form>
 
     <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">

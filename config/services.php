@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'maritime_weather' => [
+        'url' => env('MARITIME_WEATHER_URL', 'https://api.open-meteo.com/v1/forecast'),
+        'timeout' => (int) env('MARITIME_WEATHER_TIMEOUT', 5),
+    ],
+
 ];

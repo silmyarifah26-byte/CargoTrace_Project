@@ -11,6 +11,8 @@
         'DOCUMENTATION_ISSUE' => __('Documentation Issue'),
         'PORT_CONGESTION' => __('Port Congestion'),
         'VESSEL_DELAY' => __('Vessel Delay'),
+        'DAMAGED' => __('Damaged Cargo'),
+        'MISROUTED' => __('Misrouted Shipment'),
         'SLA_DELAY' => __('SLA Delay'),
     ];
 
